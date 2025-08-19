@@ -40,15 +40,26 @@ public class Pelota {
 
     public boolean rebotarLadrillo(Ladrillo l) {
         if (!l.destruido && x + tamaño >= l.x && x <= l.x + l.anchura && y + tamaño >= l.y && y <= l.y + l.altura) {
-            dy = -dy;
-            l.destruido = true;
+ 
+            int centroX = x + tamaño / 2;
+            int centroY = y + tamaño / 2;
+
+            if (centroY > l.y && centroY < l.y + l.altura) {
+    
+                dx = -dx;
+            } else {
+  
+                dy = -dy;
+            }
+
             return true;
         }
         return false;
     }
 
     public void detener() {
-        dx = 0; dy = 0;
+        dx = 0;
+        dy = 0;
     }
 
     public void lanzar() {
